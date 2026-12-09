@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
+  Download,
   Terminal,
 } from "lucide-react";
 
@@ -67,6 +68,15 @@ export default function Hero() {
             >
               Contact Me
               <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="/Ravikant_Kumar_CV.pdf"
+              download="Ravikant_Kumar_CV.pdf"
+              className="inline-flex items-center gap-2 rounded-lg border border-cyan-400 px-6 py-3 font-semibold text-cyan-400 transition hover:bg-cyan-400 hover:text-slate-950"
+            >
+            <Download size={18} />
+             Download Resume
             </a>
           </div>
 
