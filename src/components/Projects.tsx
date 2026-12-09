@@ -30,7 +30,7 @@ const projects = [
     icon: Layers3,
     type: "Full Stack",
     github: "https://github.com/imRavi12/worksphere",
-    demo: "",
+    demo: "worksphere-rosy.vercel.app",
   },
   {
     title: "InsightFlow",
