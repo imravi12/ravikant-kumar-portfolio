@@ -10,7 +10,7 @@ import Footer from "./components/Footer";
 
 function App() {
   return (
-    <main className="min-h-screen bg-[#080d1a]">
+    <main className="min-h-screen overflow-x-clip bg-[#080d1a]">
       <Navbar />
       <Hero />
       <About />

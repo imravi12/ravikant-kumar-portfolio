@@ -28,7 +28,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-7 max-w-7xl border-t border-white/5 pt-6 text-center text-xs text-slate-600">
-        © {new Date().getFullYear()} Ravi. All rights reserved.
+        © {new Date().getFullYear()} Ravikant Kumar. All rights reserved.
       </div>
     </footer>
   );

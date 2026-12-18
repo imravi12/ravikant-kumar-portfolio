@@ -20,6 +20,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  overflow-x: clip;
 }
 
 body {
@@ -27,6 +28,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: #080d1a;
+  overflow-x: clip;
 }
 
 button,

@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   Code2,
   Download,
   Terminal,
@@ -56,9 +55,9 @@ export default function Hero() {
               className="group inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-6 py-3.5 font-semibold text-slate-950 transition hover:bg-cyan-300"
             >
               View My Projects
-              <ArrowUpRight
+              <ArrowDown
                 size={19}
-                className="transition group-hover:-translate-y-1 group-hover:translate-x-1"
+                className="transition group-hover:translate-y-0.5"
               />
             </a>
 
@@ -132,7 +131,10 @@ export default function Hero() {
                 <p className="text-slate-500">// A little about me</p>
                 <p>
                   <span className="text-purple-400">const</span>{" "}
-                  <span className="text-cyan-300">developer</span> = {"{"}
+                  <span className="text-cyan-300">developer</span>
+                  <span className="text-slate-400">:</span>{" "}
+                  <span className="text-amber-300">DeveloperProfile</span>{" "}
+                  <span className="text-slate-400">=</span> {"{"}
                 </p>
 
                 <div className="pl-5">
@@ -194,15 +196,15 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="absolute -left-5 top-1/4 hidden rounded-xl border border-white/10 bg-[#111c30] px-4 py-3 shadow-xl sm:block">
+          <div className="absolute -top-4 right-6 z-10 hidden rounded-xl border border-cyan-400/20 bg-[#111c30] px-4 py-2.5 shadow-xl sm:block">
             <span className="text-sm font-semibold text-cyan-300">
-              React.js
+              React.js & TS
             </span>
           </div>
 
-          <div className="absolute -right-5 bottom-1/4 hidden rounded-xl border border-white/10 bg-[#111c30] px-4 py-3 shadow-xl sm:block">
+          <div className="absolute -bottom-4 left-6 z-10 hidden rounded-xl border border-green-400/20 bg-[#111c30] px-4 py-2.5 shadow-xl sm:block">
             <span className="text-sm font-semibold text-green-300">
-              Node.js
+              Node.js & MongoDB
             </span>
           </div>
         </motion.div>

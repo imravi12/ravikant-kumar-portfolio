@@ -10,26 +10,26 @@ const experiences = [
   {
     role: "Freelance Web Developer",
     company: "Independent / Freelance",
-    period: "Freelance Projects",
+    period: "Ongoing",
     description:
-      "Working independently on web development projects, creating responsive interfaces and practical web solutions based on client and project requirements.",
+      "Working independently on web development projects, creating responsive interfaces and practical web solutions tailored to client and project requirements.",
     points: [
-      "Developing responsive and user-friendly web interfaces.",
-      "Working with modern frontend technologies.",
-      "Understanding project requirements and implementing solutions.",
+      "Developing responsive, mobile-first web interfaces with React and Tailwind CSS.",
+      "Integrating RESTful APIs and structured client-side state management.",
+      "Translating project requirements into deployed, maintainable web applications.",
     ],
     icon: Rocket,
   },
   {
-    role: "Full Stack Developer",
-    company: "HM Webtech",
-    period: "Professional Experience",
+    role: "Full Stack Developer Intern",
+    company: "HM Webtech · Delhi NCR",
+    period: "Dec 2024 – Jun 2025",
     description:
-      "Contributed to web application development using JavaScript and modern frontend and backend technologies.",
+      "Developed and maintained full-stack web application features using JavaScript and modern frontend and backend technologies.",
     points: [
-      "Worked with modern web development technologies.",
-      "Contributed to application development and implementation.",
-      "Focused on building functional and maintainable web solutions.",
+      "Built reusable frontend UI components and integrated backend REST APIs.",
+      "Debugged, tested, and improved application performance in collaboration with the team.",
+      "Contributed to end-to-end feature implementation with clean, maintainable code.",
     ],
     icon: Code2,
   },
@@ -134,20 +134,34 @@ export default function Experience() {
           </div>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <div>
-              <h4 className="font-semibold text-white">
-                Master of Computer Applications
-              </h4>
-              <p className="mt-1 text-sm text-cyan-400">IGNOU</p>
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h4 className="font-semibold text-white">
+                    Master of Computer Applications (MCA)
+                  </h4>
+                  <p className="mt-1 text-sm text-cyan-400">IGNOU</p>
+                </div>
+                <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 text-xs text-slate-400">
+                  2024
+                </span>
+              </div>
             </div>
 
-            <div>
-              <h4 className="font-semibold text-white">
-                Bachelor of Computer Applications
-              </h4>
-              <p className="mt-1 text-sm text-cyan-400">
-                Magadh University
-              </p>
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h4 className="font-semibold text-white">
+                    Bachelor of Computer Applications (BCA)
+                  </h4>
+                  <p className="mt-1 text-sm text-cyan-400">
+                    Magadh University
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 text-xs text-slate-400">
+                  2019
+                </span>
+              </div>
             </div>
           </div>
         </motion.div>

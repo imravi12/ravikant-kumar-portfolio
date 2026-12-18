@@ -1,8 +1,9 @@
 
 import { motion } from "framer-motion";
 import {
-  GraduationCap,
-  BriefcaseBusiness,
+  MapPin,
+  Briefcase,
+  Layers,
   Code2,
   Rocket,
   Lightbulb,
@@ -32,6 +33,24 @@ const highlights = [
   },
 ];
 
+const quickFacts = [
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "New Delhi, India",
+  },
+  {
+    icon: Briefcase,
+    label: "Availability",
+    value: "Remote & On-site Roles",
+  },
+  {
+    icon: Layers,
+    label: "Primary Stack",
+    value: "React, TypeScript, Node.js, MongoDB",
+  },
+];
+
 export default function About() {
   return (
     <section id="about" className="relative px-6 py-24 lg:px-8">
@@ -53,12 +72,12 @@ export default function About() {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-400">
-            A little introduction to my professional journey, education, and
-            approach to software development.
+            A quick look at my engineering background, approach to full-stack
+            development, and what I bring to a team.
           </p>
         </motion.div>
 
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid items-start gap-12 lg:grid-cols-2">
           {/* Introduction */}
           <motion.div
             initial={{ opacity: 0, x: -25 }}
@@ -72,126 +91,82 @@ export default function About() {
 
             <div className="space-y-4 leading-8 text-slate-400">
               <p>
-                I'm a Full Stack Developer with experience in building web
-                applications using JavaScript and modern web technologies.
+                I'm a Full Stack MERN Developer with hands-on experience building
+                responsive web applications and RESTful APIs using React,
+                TypeScript, Node.js, Express.js, and MongoDB.
               </p>
 
               <p>
-                My development experience includes working with React,
-                Node.js, Express.js, MongoDB, and REST APIs. I enjoy developing
-                responsive interfaces and building backend functionality that
-                makes applications practical and reliable.
+                I focus on JWT authentication, role-based access control (RBAC),
+                predictable state management, and clean frontend-to-backend API
+                integration so applications feel fast, secure, and reliable.
               </p>
 
               <p>
-                I believe in continuous learning, writing clean code, and
-                improving my problem-solving skills while creating useful
-                software solutions.
+                I believe in continuous learning, writing maintainable code, and
+                turning real-world product requirements into intuitive software.
               </p>
             </div>
 
-            {/* Education */}
-            <div className="mt-9">
-              <h4 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white">
-                <GraduationCap className="text-cyan-400" size={22} />
-                Education
-              </h4>
-
-              <div className="space-y-4">
-                <div className="rounded-xl border border-white/10 bg-[#0d1526] p-5">
-                  <h5 className="font-semibold text-white">
-                    Master of Computer Applications (MCA)
-                  </h5>
-                  <p className="mt-1 text-sm text-cyan-400">IGNOU</p>
-                </div>
-
-                <div className="rounded-xl border border-white/10 bg-[#0d1526] p-5">
-                  <h5 className="font-semibold text-white">
-                    Bachelor of Computer Applications (BCA)
-                  </h5>
-                  <p className="mt-1 text-sm text-cyan-400">
-                    Magadh University
-                  </p>
-                </div>
-              </div>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {quickFacts.map((fact) => {
+                const Icon = fact.icon;
+                return (
+                  <div
+                    key={fact.label}
+                    className="rounded-xl border border-white/10 bg-[#0d1526] p-4"
+                  >
+                    <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-cyan-400">
+                      <Icon size={15} />
+                      {fact.label}
+                    </div>
+                    <p className="text-sm font-medium text-white">
+                      {fact.value}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
 
-          {/* Experience and Highlights */}
+          {/* What I Bring */}
           <motion.div
             initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            
-            <div className="rounded-2xl border border-white/10 bg-[#0d1526] p-6 sm:p-8">
-              <h4 className="mb-6 flex items-center gap-2 text-lg font-semibold text-white">
-               <BriefcaseBusiness className="text-cyan-400" size={22} />
-                Professional Experience
-             </h4>
+            <h3 className="mb-5 text-2xl font-semibold text-white">
+              What I Bring
+            </h3>
 
-              <div className="space-y-8 border-l-2 border-cyan-400/40 pl-5">
-             <div className="relative">
-                  <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/10" />
-            
-                  <h5 className="font-semibold text-white">Freelance Web Developer</h5>
-                  <p className="mt-1 text-sm text-cyan-400">Freelance</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {highlights.map((item, index) => {
+                const Icon = item.icon;
 
-                 <p className="mt-3 text-sm leading-7 text-slate-400">
-                    Working independently on web development projects, building
-                   responsive user interfaces and practical web solutions based on
-                    project requirements.
-                </p>
-               </div>
+                return (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    className="rounded-xl border border-white/10 bg-[#0d1526] p-6 transition hover:-translate-y-1 hover:border-cyan-400/40"
+                  >
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-400">
+                      <Icon size={22} />
+                    </div>
 
-                <div className="relative">
-                  <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/10" />
-        
-                  <h5 className="font-semibold text-white">Full Stack Developer</h5>
-                 <p className="mt-1 text-sm text-cyan-400">HM Webtech</p>
+                    <h4 className="mb-2 font-semibold text-white">
+                      {item.title}
+                    </h4>
 
-                 <p className="mt-3 text-sm leading-7 text-slate-400">
-                   Worked on web development using JavaScript and modern frontend
-                    and backend technologies, contributing to application
-                    development and implementation.
-                  </p>
-                </div>
-              </div>
-            </div>
-    
-
-            <div className="mt-8">
-              <h4 className="mb-5 text-lg font-semibold text-white">
-                What I Bring
-              </h4>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {highlights.map((item, index) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <motion.div
-                      key={item.title}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                      className="rounded-xl border border-white/10 bg-[#0d1526] p-5 transition hover:-translate-y-1 hover:border-cyan-400/40"
-                    >
-                      <Icon size={23} className="mb-4 text-cyan-400" />
-
-                      <h5 className="mb-2 font-semibold text-white">
-                        {item.title}
-                      </h5>
-
-                      <p className="text-sm leading-6 text-slate-400">
-                        {item.description}
-                      </p>
-                    </motion.div>
-                  );
-                })}
-              </div>
+                    <p className="text-sm leading-6 text-slate-400">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         </div>

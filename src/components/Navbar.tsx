@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, Code2 } from "lucide-react";
 
 const navLinks = [
@@ -13,6 +13,29 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((el): el is Element => el !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#080d1a]/85 backdrop-blur-xl">
@@ -28,15 +51,20 @@ export default function Navbar() {
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-slate-400 transition hover:text-cyan-400"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`text-sm font-medium transition hover:text-cyan-400 ${
+                  isActive ? "text-cyan-400" : "text-slate-400"
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
         </div>
 
         <div className="hidden items-center gap-4 md:flex">
@@ -69,49 +97,63 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="text-white md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 text-white transition hover:border-cyan-400/40 md:hidden"
           aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
         >
-          {isOpen ? <X size={25} /> : <Menu size={25} />}
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>
 
       {isOpen && (
-        <div className="border-t border-white/10 bg-[#080d1a] px-6 py-5 md:hidden">
-          <div className="flex flex-col gap-5">
-            {navLinks.map((link) => (
+        <div
+          id="mobile-menu"
+          className="border-t border-white/10 bg-[#080d1a] px-6 py-4 md:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`rounded-lg px-2 py-2.5 text-sm font-medium transition hover:bg-white/5 hover:text-cyan-400 ${
+                    isActive ? "text-cyan-400" : "text-slate-300"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
+
+            <div className="my-2 h-px bg-white/10" />
+
+            <div className="flex items-center gap-4 py-2">
               <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-sm font-medium text-slate-300 transition hover:text-cyan-400"
+                href="https://github.com/imRavi12"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg px-2 py-2 text-sm font-medium text-slate-300 transition hover:text-cyan-400"
               >
-                {link.name}
+                GitHub ↗
               </a>
-            ))}
 
-            <a
-              href="https://github.com/imRavi12"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-medium text-slate-300"
-            >
-              GitHub
-            </a>
-
-            <a
-              href="https://linkedin.com/in/Ravi1201"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-medium text-slate-300"
-            >
-              LinkedIn
-            </a>
+              <a
+                href="https://linkedin.com/in/Ravi1201"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg px-2 py-2 text-sm font-medium text-slate-300 transition hover:text-cyan-400"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
 
             <a
               href="#contact"
               onClick={() => setIsOpen(false)}
-              className="w-fit rounded-lg bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950"
+              className="mt-2 inline-flex min-h-11 w-fit items-center rounded-lg bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950"
             >
               Let's Talk
             </a>
