@@ -5,11 +5,11 @@ import {
   ExternalLink,
   Layers3,
   Monitor,
-  Server,
-  Terminal,
+  Play,
+  Video,
 } from "lucide-react";
 
-type ProjectCategory = "All" | "Full Stack" | "Frontend" | "Backend";
+type ProjectCategory = "All" | "Full Stack" | "Frontend";
 
 interface Project {
   title: string;
@@ -29,7 +29,6 @@ const categories: ProjectCategory[] = [
   "All",
   "Full Stack",
   "Frontend",
-  "Backend",
 ];
 
 const projects: Project[] = [
@@ -89,30 +88,31 @@ const projects: Project[] = [
   },
   {
     title: "VideoPlay",
-    category: "Backend API Project",
+    category: "Full Stack Application",
     description:
-      "A scalable backend API for a video-sharing platform supporting media uploads, user authentication, pagination pipelines, and cloud media storage.",
+      "A full-stack video-sharing platform deployed on Vercel and Render with video streaming, uploads, creator channels, playlists, comments, watch history, and analytics.",
     highlight:
-      "Built secure JWT + Bcrypt authentication and Multer + Cloudinary video upload pipelines with Mongoose aggregate pagination.",
+      "Built a React + Redux Toolkit frontend paired with Node/Express REST APIs, JWT auth, and Multer + Cloudinary media pipelines.",
     features: [
-      "Video Upload & Media Pipeline",
-      "JWT & Bcrypt Authentication",
-      "Aggregate Pagination APIs",
-      "Cloudinary & MongoDB Integration",
+      "Video Streaming & Cloud Uploads",
+      "Channels, Playlists & Comments",
+      "Creator Dashboard & Watch History",
+      "JWT Auth & Aggregate Pagination",
     ],
     technologies: [
+      "React",
+      "Redux Toolkit",
+      "Tailwind CSS",
       "Node.js",
       "Express.js",
       "MongoDB",
-      "Mongoose",
       "JWT",
       "Cloudinary",
-      "Multer",
     ],
-    icon: Server,
-    type: "Backend",
+    icon: Video,
+    type: "Full Stack",
     github: "https://github.com/imRavi12/VideoPlay",
-    demo: "",
+    demo: "https://videoplay-frontend.vercel.app/",
     previewType: "api",
   },
 ];
@@ -172,23 +172,21 @@ function ProjectPreview({ type }: { type: Project["previewType"] }) {
   }
 
   return (
-    <div className="mb-6 overflow-hidden rounded-xl border border-white/10 bg-[#080d1a] p-4 font-mono text-[11px]">
-      <div className="mb-2.5 flex items-center justify-between text-slate-400">
-        <span className="flex items-center gap-1.5 text-cyan-300">
-          <Terminal size={12} />
-          REST API Endpoints
-        </span>
-        <span className="rounded bg-green-400/10 px-2 py-0.5 text-green-300">
-          200 OK
+    <div className="mb-6 overflow-hidden rounded-xl border border-white/10 bg-[#080d1a] p-4">
+      <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
+        <span className="font-mono text-cyan-300">VideoPlay · Streaming</span>
+        <span className="rounded bg-green-400/10 px-2 py-0.5 text-[11px] text-green-300">
+          Vercel + Render
         </span>
       </div>
-      <div className="space-y-1.5 text-slate-300">
-        <p className="truncate">
-          <span className="text-amber-300">POST</span> /api/v1/videos/upload
-        </p>
-        <p className="truncate">
-          <span className="text-cyan-300">GET</span> /api/v1/users/channel
-        </p>
+      <div className="flex items-center gap-3 rounded-lg border border-white/5 bg-white/[0.03] p-2.5">
+        <div className="flex h-9 w-12 shrink-0 items-center justify-center rounded-md bg-cyan-400/15 text-cyan-300">
+          <Play size={15} className="fill-cyan-300" />
+        </div>
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="h-2 w-3/4 rounded bg-slate-300/70" />
+          <div className="h-1.5 w-1/2 rounded bg-slate-500/70" />
+        </div>
       </div>
     </div>
   );
