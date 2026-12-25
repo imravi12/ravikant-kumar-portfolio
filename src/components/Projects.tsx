@@ -82,7 +82,7 @@ const projects: Project[] = [
     ],
     icon: Monitor,
     type: "Frontend",
-    github: "",
+    github: "https://github.com/imravi12/insightflows",
     demo: "https://insightflows.vercel.app/dashboard",
     previewType: "analytics",
   },

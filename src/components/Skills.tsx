@@ -1,37 +1,42 @@
 
 import { motion } from "framer-motion";
 import {
+  Bot,
   Code2,
-  Server,
+  Cpu,
   Database,
-  Wrench,
-  ShieldCheck,
   LayoutGrid,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+  Wrench,
 } from "lucide-react";
 
 const skillGroups = [
   {
-    title: "Frontend Development",
+    title: "Languages & Core",
     icon: Code2,
     skills: [
-      "HTML5",
-      "CSS3",
       "JavaScript (ES6+)",
       "TypeScript",
-      "React.js",
-      "Tailwind CSS",
-      "React Router",
+      "HTML5",
+      "CSS3",
+      "SQL",
+      "Data Structures & Algorithms",
     ],
   },
   {
-    title: "State & Visualization",
+    title: "Frontend Development",
     icon: LayoutGrid,
     skills: [
-      "Redux",
+      "React.js",
+      "Redux Toolkit",
       "Zustand",
+      "Tailwind CSS",
+      "React Router",
       "Recharts",
-      "Responsive Design",
-      "Component Architecture",
+      "Responsive Web Design",
     ],
   },
   {
@@ -43,26 +48,27 @@ const skillGroups = [
       "RESTful APIs",
       "API Integration",
       "CRUD Operations",
-    ],
-  },
-  {
-    title: "Security & Auth",
-    icon: ShieldCheck,
-    skills: [
-      "JWT Authentication",
-      "OAuth",
-      "Bcrypt",
-      "Cookie-based Auth",
-      "RBAC",
+      "Microservices Concept",
     ],
   },
   {
     title: "Databases & ORM",
     icon: Database,
-    skills: ["MongoDB", "Mongoose", "MySQL", "SQL"],
+    skills: ["MongoDB", "Mongoose ODM", "MySQL", "SQL"],
   },
   {
-    title: "Tools & Deployment",
+    title: "Security & Auth",
+    icon: ShieldCheck,
+    skills: [
+      "JSON Web Tokens (JWT)",
+      "OAuth",
+      "Bcrypt",
+      "Cookie-based Authentication",
+      "RBAC",
+    ],
+  },
+  {
+    title: "Tools & Cloud",
     icon: Wrench,
     skills: [
       "Git",
@@ -70,9 +76,41 @@ const skillGroups = [
       "Postman",
       "Vercel",
       "Render",
+      "Cloudinary",
       "CI/CD Pipelines",
       "VS Code",
+      "npm/yarn",
     ],
+  },
+];
+
+const aiCapabilities = [
+  {
+    title: "AI-Assisted Coding & Debugging",
+    icon: Bot,
+    description:
+      "Accelerating feature delivery, refactoring, debugging, and code optimization using modern AI coding assistants.",
+    tags: [
+      "ChatGPT",
+      "GitHub Copilot",
+      "Cursor",
+      "AI-Assisted Coding",
+      "Debugging & Optimization",
+    ],
+  },
+  {
+    title: "LLM API Integration",
+    icon: Cpu,
+    description:
+      "Integrating frontier language model APIs into full-stack applications for intelligent features and automation.",
+    tags: ["OpenAI", "Claude", "Gemini", "LLM API Integration"],
+  },
+  {
+    title: "Prompt Engineering & Workflows",
+    icon: Workflow,
+    description:
+      "Designing structured prompts and AI-powered development workflows for reliable, production-ready output.",
+    tags: ["Prompt Engineering", "AI-Powered Workflows"],
   },
 ];
 
@@ -119,9 +157,7 @@ export default function Skills() {
                     <Icon size={22} />
                   </div>
 
-                  <h3 className="font-semibold text-white">
-                    {group.title}
-                  </h3>
+                  <h3 className="font-semibold text-white">{group.title}</h3>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
@@ -138,6 +174,73 @@ export default function Skills() {
             );
           })}
         </div>
+
+        {/* Dedicated AI & AI-Assisted Development Section */}
+        <motion.div
+          id="ai-development"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-16 rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-[#0d1526] via-[#0d1526] to-cyan-950/20 p-6 sm:p-10"
+        >
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
+                <Sparkles size={15} />
+                Modern Engineering Workflow
+              </p>
+              <h3 className="text-2xl font-bold text-white sm:text-3xl">
+                AI &amp;{" "}
+                <span className="text-cyan-400">AI-Assisted Development</span>
+              </h3>
+            </div>
+
+            <p className="max-w-md text-sm leading-6 text-slate-400">
+              Leveraging AI coding tools, prompt engineering, and LLM APIs to
+              build, debug, and optimize full-stack software faster.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {aiCapabilities.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.1 }}
+                  className="flex flex-col rounded-2xl border border-white/10 bg-[#080d1a]/80 p-6 transition hover:border-cyan-400/40"
+                >
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-400">
+                    <Icon size={22} />
+                  </div>
+
+                  <h4 className="mb-2 font-semibold text-white">
+                    {item.title}
+                  </h4>
+
+                  <p className="mb-5 text-sm leading-6 text-slate-400">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap gap-2">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-cyan-400/20 bg-cyan-400/5 px-2.5 py-1 text-xs font-medium text-cyan-200"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
